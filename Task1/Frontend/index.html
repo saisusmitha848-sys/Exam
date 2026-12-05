@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Maintenance Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚡</div>
+    <div>
+        <h2>PowerCare</h2>
+        <p>Electricity Maintenance Portal</p>
+    </div>
+    <span class="online">● System Online</span>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <div>
+            <h1>Electricity Maintenance Dashboard</h1>
+            <p>Manage consumer complaints and maintenance requests easily.</p>
+        </div>
+        <div class="welcome-icon">⚡</div>
+    </section>
+
+    <!-- Dashboard Cards -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">📋</div>
+            <p>Total Requests</p>
+            <h2 id="totalRequests">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">⏳</div>
+            <p>Pending Requests</p>
+            <h2 id="pendingRequests">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">🔧</div>
+            <p>In Progress</p>
+            <h2 id="progressRequests">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✅</div>
+            <p>Completed</p>
+            <h2 id="completedRequests">0</h2>
+        </div>
+
+    </section>
+
+    <!-- Add / Update Form -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2 id="formTitle">Add Maintenance Request</h2>
+                <p>Enter consumer and electricity issue details</p>
+            </div>
+            <span class="form-icon">📝</span>
+        </div>
+
+        <form id="requestForm">
+
+            <input type="hidden" id="requestId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Consumer Name *</label>
+                    <input type="text" id="consumerName"
+                        placeholder="Enter consumer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Consumer Number *</label>
+                    <input type="text" id="consumerNumber"
+                        placeholder="Enter consumer number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Issue Type *</label>
+                    <select id="issueType" required>
+                        <option value="">Select Issue</option>
+                        <option value="Power Failure">Power Failure</option>
+                        <option value="Voltage Problem">Voltage Problem</option>
+                        <option value="Meter Problem">Meter Problem</option>
+                        <option value="Electricity Leakage">Electricity Leakage</option>
+                        <option value="Transformer Problem">Transformer Problem</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Area *</label>
+                    <input type="text" id="serviceArea"
+                        placeholder="Enter service area" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Issue Description *</label>
+                    <textarea id="issueDescription"
+                        placeholder="Describe your electricity problem..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Request Status</label>
+                    <select id="requestStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Submitted Date</label>
+                    <input type="date" id="submittedDate">
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    ➕ Add Request
+                </button>
+
+                <button type="button" class="btn-secondary"
+                    id="cancelBtn" onclick="resetForm()" hidden>
+                    Cancel Update
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Request Table -->
+
+    <section class="panel">
+
+        <div class="table-heading">
+
+            <div>
+                <h2>Maintenance Requests</h2>
+                <p>View and manage all consumer complaints</p>
+            </div>
+
+            <button class="refresh-btn" onclick="getAllRequests()">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                placeholder="Search by consumer name or number...">
+            <button onclick="searchRequests()">Search</button>
+            <button class="clear-btn" onclick="clearSearch()">Clear</button>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Consumer Name</th>
+                        <th>Consumer Number</th>
+                        <th>Issue Type</th>
+                        <th>Service Area</th>
+                        <th>Status</th>
+                        <th>Submitted Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestTable">
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            Loading requests...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>⚡ PowerCare Electricity Maintenance System</p>
+        <p>Designed with Spring Boot & MySQL</p>
+    </footer>
+
+</div>
+
+<!-- View Request Popup -->
+
+<div class="modal" id="viewModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2>Maintenance Request Details</h2>
+
+        <div id="requestDetails"></div>
+
+        <button class="btn-primary modal-btn" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

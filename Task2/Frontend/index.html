@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Inventory Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>📦 StockFlow</h2>
+    <p class="side-label">MAIN MENU</p>
+    <a class="active" href="#">▦ Dashboard</a>
+    <a href="#products">▤ Products</a>
+    <a href="#addProduct">＋ Add Product</a>
+    <div class="sidebar-bottom">Inventory Management</div>
+</div>
+
+<main class="main">
+    <header>
+        <div>
+            <p class="welcome">WELCOME BACK</p>
+            <h1>Inventory Dashboard</h1>
+            <p class="sub">Manage your products in one place.</p>
+        </div>
+        <div class="profile">Admin 👤</div>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card purple">
+            <span>Total Products</span>
+            <h2 id="totalProducts">0</h2>
+            <small>Products in inventory</small>
+        </div>
+        <div class="stat-card blue">
+            <span>Total Stock</span>
+            <h2 id="totalStock">0</h2>
+            <small>Available units</small>
+        </div>
+        <div class="stat-card green">
+            <span>Inventory Value</span>
+            <h2 id="totalValue">₹0</h2>
+            <small>Total stock worth</small>
+        </div>
+    </section>
+
+    <section class="panel" id="addProduct">
+        <div class="section-heading">
+            <div>
+                <h2 id="formTitle">Add New Product</h2>
+                <p>Enter product information below</p>
+            </div>
+            <span class="tag">PRODUCT FORM</span>
+        </div>
+
+        <form id="productForm">
+            <input type="hidden" id="productId">
+
+            <div class="form-grid">
+                <div>
+                    <label>Product Name</label>
+                    <input id="productName" placeholder="Enter product name" required>
+                </div>
+
+                <div>
+                    <label>Category</label>
+                    <input id="category" placeholder="e.g. Electronics" required>
+                </div>
+
+                <div>
+                    <label>Price (₹)</label>
+                    <input id="price" type="number" min="0" step="0.01" placeholder="Enter price" required>
+                </div>
+
+                <div>
+                    <label>Quantity</label>
+                    <input id="quantity" type="number" min="0" placeholder="Enter quantity" required>
+                </div>
+
+                <div class="full">
+                    <label>Description</label>
+                    <textarea id="description" placeholder="Enter product description" required></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn" id="submitBtn">＋ Add Product</button>
+                <button type="button" class="cancel-btn" id="cancelBtn" onclick="resetForm()">Cancel</button>
+            </div>
+        </form>
+        <p id="message"></p>
+    </section>
+
+    <section class="panel" id="products">
+        <div class="section-heading">
+            <div>
+                <h2>Product Inventory</h2>
+                <p>View and manage all your products</p>
+            </div>
+            <button class="refresh-btn" onclick="loadProducts()">↻ Refresh</button>
+        </div>
+
+        <div class="search-row">
+            <input id="searchInput" placeholder="Search by product name or category...">
+            <input id="searchId" type="number" placeholder="Find by ID">
+            <button class="search-btn" onclick="findById()">Find ID</button>
+            <button class="clear-btn" onclick="clearSearch()">Clear</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>PRODUCT</th>
+                        <th>CATEGORY</th>
+                        <th>PRICE</th>
+                        <th>QUANTITY</th>
+                        <th>DESCRIPTION</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable">
+                    <tr><td colspan="7">Loading products...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="table-footer" id="productCount">Showing 0 products</p>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
